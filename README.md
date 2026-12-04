@@ -26,74 +26,25 @@ A proposta é oferecer uma experiência simples e intuitiva, permitindo que o us
 
 ## ✨ Funcionalidades
 
-* 🔐 Sistema de autenticação
-* 👤 Cadastro e gerenciamento de usuários
-* 🚘 Cadastro e gerenciamento de veículos
-* 🔎 Autodiagnóstico do veículo
-* 🛠️ Informações relacionadas à manutenção automotiva
-* 📋 Visualização de informações dos veículos cadastrados
-* 💬 Sistema de feedbacks
-* 👨‍💻 Página de perfil do usuário
+* 🔐 Login e cadastro de usuários
+* 🚘 Cadastro de veículos (carro, moto ou caminhão)
+* 📋 Listagem e exclusão dos veículos cadastrados, separados por tipo
+* 🔎 Autodiagnóstico com assistente virtual (IBM Watson Assistant) na página inicial
+* 💬 Página de feedbacks
+* 👨‍💻 Página de perfil do usuário, com foto
 * ℹ️ Página institucional sobre o projeto
 * 📱 Interface responsiva
-* 🔗 Integração com API backend
 
 ---
 
 ## 🖥️ Tecnologias utilizadas
 
-### Front-end
-
-* **Next.js 14**
+* **Next.js 16** (App Router)
 * **React 18**
 * **TypeScript**
-* **Tailwind CSS**
-* **PostCSS**
-* **ESLint**
-
-### Arquitetura
-
-O projeto utiliza a estrutura **App Router** do Next.js, organizando as páginas, componentes, serviços e dados de forma modular.
-
-A estrutura principal do projeto contém:
-
-```text
-CarDoctor/
-├── public/
-│   └── imagens e recursos estáticos
-│
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── cadastro/
-│   │   ├── feedbacks/
-│   │   ├── login/
-│   │   ├── perfil/
-│   │   ├── sobre/
-│   │   └── veiculos/
-│   │
-│   ├── components/
-│   │   ├── Header/
-│   │   ├── Input/
-│   │   ├── Menu/
-│   │   └── Spinner/
-│   │
-│   ├── data/
-│   │   └── dados utilizados pela aplicação
-│   │
-│   ├── services/
-│   │   └── authService.ts
-│   │
-│   └── types.ts
-│
-├── package.json
-├── next.config.mjs
-├── tailwind.config.ts
-├── tsconfig.json
-└── README.md
-```
-
-A organização atual separa páginas, componentes reutilizáveis, serviços e dados, facilitando a manutenção e evolução da aplicação.
+* **Tailwind CSS** + arquivos CSS em `src/styles`
+* **next/font** (fontes Barlow e Barlow Condensed)
+* **IBM Watson Assistant** (chat de autodiagnóstico)
 
 ---
 
@@ -101,9 +52,7 @@ A organização atual separa páginas, componentes reutilizáveis, serviços e d
 
 ### Pré-requisitos
 
-Antes de começar, certifique-se de ter instalado:
-
-* [Node.js](https://nodejs.org/)
+* [Node.js](https://nodejs.org/) **20.9 ou superior** (exigência do Next.js 16)
 * npm
 * Git
 
@@ -111,11 +60,6 @@ Antes de começar, certifique-se de ter instalado:
 
 ```bash
 git clone https://github.com/G-Souto/CarDoctor.git
-```
-
-Entre na pasta:
-
-```bash
 cd CarDoctor
 ```
 
@@ -125,62 +69,133 @@ cd CarDoctor
 npm install
 ```
 
-### 3. Configure o backend
-
-O front-end foi desenvolvido para consumir uma API backend.
-
-Por padrão, a aplicação espera que a API esteja disponível em:
-
-```text
-http://localhost:8080
-```
-
-Caso o backend esteja hospedado em outro endereço, ajuste a URL utilizada pela aplicação.
-
-### 4. Inicie o projeto
+### 3. Rode em modo de desenvolvimento
 
 ```bash
 npm run dev
 ```
 
-Depois, acesse:
+Depois, acesse [http://localhost:3000](http://localhost:3000).
+
+Não é preciso subir nenhum backend separado: a API fica dentro do próprio projeto (pasta `src/app/api`) e os dados são salvos em arquivos JSON em `src/data`.
+
+### Outros comandos
+
+| Comando         | O que faz                                        |
+| --------------- | ------------------------------------------------ |
+| `npm run dev`   | Inicia o servidor de desenvolvimento             |
+| `npm run build` | Gera a versão de produção                        |
+| `npm run start` | Roda a versão de produção (depois do `build`)    |
+| `npm run lint`  | Verifica o código com o ESLint                   |
+
+---
+
+## 🏗️ Arquitetura
+
+O projeto é uma aplicação **Next.js com App Router**. O front-end (páginas React) e o back-end (rotas de API) ficam no mesmo projeto.
 
 ```text
-http://localhost:3000
+Navegador (páginas React em src/app)
+        │  fetch("/api/...")
+        ▼
+Rotas de API do Next.js (src/app/api)
+        │  leitura e escrita com fs
+        ▼
+Arquivos JSON (src/data)
 ```
+
+### Estrutura de pastas
+
+```text
+CarDoctor/
+├── public/                     # Imagens e ícones usados nas páginas
+├── src/
+│   ├── app/                    # Páginas e rotas (App Router)
+│   │   ├── layout.tsx          # Layout raiz: CSS global e fontes
+│   │   ├── page.tsx            # Home (com o chat do Watson Assistant)
+│   │   ├── login/              # Login
+│   │   ├── cadastro/           # Cadastro de usuário
+│   │   ├── perfil/             # Perfil do usuário
+│   │   ├── sobre/              # Sobre o projeto e equipe
+│   │   ├── feedbacks/          # Feedbacks
+│   │   ├── veiculos/
+│   │   │   ├── page.tsx        # Escolha do tipo + botão "Cadastrar veículo"
+│   │   │   ├── cadastroVeiculo/# Formulário de cadastro de veículo
+│   │   │   ├── carros/         # Lista de carros cadastrados
+│   │   │   ├── motos/          # Lista de motos cadastradas
+│   │   │   └── caminhoes/      # Lista de caminhões cadastrados
+│   │   └── api/                # Back-end (Route Handlers)
+│   │       ├── automoveis/
+│   │       ├── login/
+│   │       └── usuarios/
+│   │
+│   ├── components/             # Componentes reutilizáveis
+│   │   ├── Header/             # Cabeçalho e navegação
+│   │   ├── ListaVeiculos/      # Lista de veículos usada por carros, motos e caminhões
+│   │   ├── Input/
+│   │   ├── Menu/
+│   │   └── Spinner/
+│   │
+│   ├── styles/                 # Arquivos de estilização (CSS)
+│   │   ├── shared.css          # Estilos comuns (cards, banner, botões, animações)
+│   │   ├── home.css
+│   │   ├── veiculos.css
+│   │   ├── cadastroVeiculo.css
+│   │   └── feedbacks.css
+│   │
+│   ├── data/                   # "Banco de dados" em JSON
+│   │   ├── automoveis.json
+│   │   ├── usuarios.json
+│   │   └── logins.json
+│   │
+│   ├── services/
+│   │   └── authService.ts      # Funções de login usadas pelas páginas
+│   │
+│   └── types.ts                # Tipos TypeScript (AutomovelUsuario, Usuario...)
+│
+├── tailwind.config.ts
+├── next.config.mjs
+├── tsconfig.json
+└── package.json
+```
+
+### Páginas
+
+* Todas as páginas usam o componente `Header` e seguem o mesmo visual escuro com cards "glass".
+* As páginas de **carros**, **motos** e **caminhões** usam o componente `ListaVeiculos`, que busca os veículos em `/api/automoveis` e filtra pelo tipo (`CARRO`, `MOTO` ou `CAMINHAO`). Elas só **mostram** os veículos já cadastrados; o cadastro é feito pelo botão **Cadastrar veículo** na página `/veiculos`.
+
+### Estilos
+
+* O **Tailwind CSS** é usado direto nas classes dos componentes.
+* Estilos maiores ou repetidos ficam em arquivos `.css` na pasta `src/styles`, em vez de tags `<style>` dentro das páginas.
+  * `shared.css` é importado uma vez no `layout.tsx` e vale para todas as páginas.
+  * Cada página importa o seu próprio arquivo (por exemplo, `import "@/styles/veiculos.css"`).
+* As fontes são carregadas com `next/font` no `layout.tsx` e usadas no CSS pelas variáveis `--font-barlow` e `--font-barlow-condensed`.
+
+### API
+
+| Método   | Rota                     | Descrição                                   |
+| -------- | ------------------------ | ------------------------------------------- |
+| `GET`    | `/api/automoveis`        | Lista todos os veículos                     |
+| `POST`   | `/api/automoveis`        | Cadastra um veículo (placa não pode repetir)|
+| `PUT`    | `/api/automoveis/[id]`   | Atualiza um veículo                         |
+| `DELETE` | `/api/automoveis/[id]`   | Exclui um veículo                           |
+| `GET`    | `/api/login`             | Lista os logins                             |
+| `POST`   | `/api/login`             | Autentica o usuário                         |
+| `GET`    | `/api/usuarios?id=`      | Busca um usuário pelo ID                    |
+| `POST`   | `/api/usuarios`          | Cadastra um usuário                         |
+
+> No Next.js 16, o `params` das rotas dinâmicas (como `/api/automoveis/[id]`) é uma **Promise** e precisa de `await` antes de ser usado.
+
+> Como os dados ficam em arquivos JSON, as alterações feitas pela API só são mantidas quando o projeto roda localmente. Em hospedagens como a Vercel, o sistema de arquivos não guarda as alterações entre requisições.
 
 ---
 
 ## 🔑 Autenticação
 
-O sistema possui fluxo de autenticação para permitir que cada usuário tenha acesso às suas informações.
+Depois do login, os dados do usuário são guardados no `localStorage` do navegador (`authToken`, `ID_USUARIO`, `DS_USUARIO`, `NM_USUARIO`). O `Header` usa essas informações para mostrar o nome do usuário e o botão **Sair**.
 
-O projeto também utiliza o identificador do usuário autenticado para estabelecer a relação entre o usuário e seus veículos.
-
-O ID do usuário é armazenado no navegador utilizando:
-
-```text
-ID_USUARIO
-```
-
-> Para ambientes de produção, recomenda-se utilizar mecanismos de autenticação mais seguros, como cookies HTTP-only e tokens com expiração, em vez de armazenar informações sensíveis diretamente no `localStorage`.
-
----
-
-## 🔌 Integração com Backend
-
-O CarDoctor possui integração com uma API responsável pelo gerenciamento dos dados da aplicação.
-
-A comunicação entre o front-end e o backend permite trabalhar com informações relacionadas a:
-
-* Usuários
-* Autenticação
-* Veículos
-* Diagnósticos
-* Feedbacks
-* Dados automotivos
-
-A separação entre a interface e os serviços facilita futuras alterações na API e permite que diferentes partes da aplicação sejam desenvolvidas de maneira independente.
+> Para ambientes de produção, recomenda-se utilizar mecanismos de autenticação mais seguros, como cookies HTTP-only e tokens com expiração, em vez de armazenar informações diretamente no `localStorage`.
 
 ---
 
@@ -230,8 +245,8 @@ Algumas funcionalidades que podem ser adicionadas futuramente:
 * [ ] Histórico de serviços realizados
 * [ ] Dashboard com informações do veículo
 * [ ] Melhorias no sistema de autenticação
+* [ ] Banco de dados real no lugar dos arquivos JSON
 * [ ] Testes automatizados
-* [ ] Documentação da API
 * [ ] Integração com dispositivos OBD-II
 
 ---

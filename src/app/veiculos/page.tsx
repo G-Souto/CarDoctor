@@ -79,7 +79,7 @@ export default function Veiculos() {
                   <p className="text-white/35 text-sm mt-2">Escolha uma categoria para ver os veículos cadastrados.</p>
                 </div>
                 <Link href="/veiculos/cadastroVeiculo" className="btn-primary self-start sm:self-auto">
-                  + Novo veículo
+                  + Cadastrar veículo
                 </Link>
               </div>
 
