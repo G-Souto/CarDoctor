@@ -4,6 +4,7 @@ import Header from "@/components/Header/Header"
 import { AutomovelUsuario } from "@/types"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import "@/styles/cadastroVeiculo.css"
 
 const TIPO_ICONS: Record<string, string> = {
   CARRO: "🚗",
@@ -90,125 +91,13 @@ export default function CadastroVeiculo() {
 
   return (
     <main className="min-h-screen bg-[#0a0d14] text-white font-sans">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
-        .cad-root { font-family: 'Barlow', sans-serif; }
-        .heading-font { font-family: 'Barlow Condensed', sans-serif; }
-        .card-glass {
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
-          backdrop-filter: blur(12px);
-        }
-        .accent-line { background: linear-gradient(90deg, #2563eb, #60a5fa, transparent); }
-        .glow { box-shadow: 0 0 40px rgba(37,99,235,0.12); }
-        .fade-in { animation: fadeIn 0.5s ease forwards; }
-        @keyframes fadeIn { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
-        .tag { font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; }
 
-        .field-input {
-          width: 100%;
-          background: #ffffff0a;
-          border: 1px solid rgba(255,255,255,0.1);
-          border-radius: 10px;
-          padding: 10px 14px;
-          color: #fff;
-          font-size: 14px;
-          font-family: 'Barlow', sans-serif;
-          transition: border-color 0.2s, background 0.2s;
-          outline: none;
-        }
-        .field-input::placeholder { color: rgba(255,255,255,0.2); }
-        .field-input:focus { border-color: #2563eb; background: rgba(37,99,235,0.08); }
-        .field-input option { background: #0f1522; color: #fff; }
-        .field-label {
-          display: block;
-          font-size: 10px;
-          font-weight: 600;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.35);
-          margin-bottom: 6px;
-        }
-
-        .tipo-btn {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 6px;
-          padding: 14px 10px;
-          border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.08);
-          background: rgba(255,255,255,0.03);
-          cursor: pointer;
-          transition: all 0.2s;
-          font-family: 'Barlow', sans-serif;
-          color: rgba(255,255,255,0.4);
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-        .tipo-btn:hover { border-color: rgba(37,99,235,0.5); background: rgba(37,99,235,0.08); color: rgba(255,255,255,0.7); }
-        .tipo-btn.selected { border-color: #2563eb; background: rgba(37,99,235,0.15); color: #60a5fa; box-shadow: 0 0 16px rgba(37,99,235,0.2); }
-        .tipo-btn .icon { font-size: 26px; line-height: 1; }
-
-        .hist-btn {
-          flex: 1;
-          padding: 10px;
-          border-radius: 10px;
-          border: 1px solid rgba(255,255,255,0.08);
-          background: rgba(255,255,255,0.03);
-          cursor: pointer;
-          transition: all 0.2s;
-          font-family: 'Barlow', sans-serif;
-          color: rgba(255,255,255,0.4);
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          text-align: center;
-        }
-        .hist-btn:hover { border-color: rgba(37,99,235,0.4); background: rgba(37,99,235,0.06); color: rgba(255,255,255,0.6); }
-        .hist-btn.selected { border-color: #10b981; background: rgba(16,185,129,0.12); color: #34d399; }
-
-        .submit-btn {
-          width: 100%;
-          padding: 14px;
-          border-radius: 12px;
-          background: #2563eb;
-          color: #fff;
-          font-family: 'Barlow Condensed', sans-serif;
-          font-size: 15px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          border: none;
-          cursor: pointer;
-          transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
-        }
-        .submit-btn:hover:not(:disabled) { background: #1d4ed8; box-shadow: 0 0 24px rgba(37,99,235,0.4); }
-        .submit-btn:active:not(:disabled) { transform: scale(0.99); }
-        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .sucesso-anim { animation: fadeIn 0.4s ease forwards; }
-        @keyframes checkPop {
-          0% { transform: scale(0); opacity: 0; }
-          70% { transform: scale(1.15); }
-          100% { transform: scale(1); opacity: 1; }
-        }
-        .check-icon { animation: checkPop 0.5s ease 0.15s both; }
-      `}</style>
-
-      <div className="cad-root">
+      <div className="cd-root">
         <Header />
 
         {/* Hero banner */}
-        <div className="relative w-full h-52 overflow-hidden">
-          <div className="absolute inset-0 opacity-20"
-            style={{ backgroundImage: "url('/wallpaper_carro_paisagem.jpg')", backgroundSize: "cover", backgroundPosition: "center" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 30%, #0a0d14)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #0a0d14 0%, transparent 40%, transparent 60%, #0a0d14 100%)" }} />
+        <div className="hero-banner">
+          <div className="hero-img opacity-20 bg-[url('/wallpaper_carro_paisagem.jpg')]" />
         </div>
 
         <div className="max-w-2xl mx-auto px-4 -mt-28 pb-16 relative z-10">
@@ -284,7 +173,7 @@ export default function CadastroVeiculo() {
                     </div>
                     <div>
                       <label className="field-label">Placa</label>
-                      <input className="field-input" style={{ textTransform: "uppercase" }}
+                      <input className="field-input uppercase-input"
                         name="DS_PLACA" type="text"
                         value={automovelData.DS_PLACA} onChange={handleChange}
                         placeholder="ABC1D23" maxLength={8} required />
@@ -315,7 +204,7 @@ export default function CadastroVeiculo() {
 
                   {/* Descrição */}
                   <div>
-                    <label className="field-label">Descrição <span style={{ opacity: 0.4, fontSize: "9px" }}>(opcional)</span></label>
+                    <label className="field-label">Descrição <span className="opcional">(opcional)</span></label>
                     <input className="field-input" name="DS_AUTOMOVEL" type="text"
                       value={automovelData.DS_AUTOMOVEL} onChange={handleChange}
                       placeholder="Ex: Revisado em 2024, uso diário" />

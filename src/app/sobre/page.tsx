@@ -9,42 +9,12 @@ const membros = [
 export default function Sobre() {
   return (
     <main className="min-h-screen bg-[#0a0d14] text-white font-sans">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
-        .sobre-root { font-family: 'Barlow', sans-serif; }
-        .heading-font { font-family: 'Barlow Condensed', sans-serif; }
-        .card-glass {
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
-          backdrop-filter: blur(12px);
-        }
-        .accent-line {
-          background: linear-gradient(90deg, #2563eb, #60a5fa, transparent);
-        }
-        .member-ring {
-          background: conic-gradient(from 0deg, #2563eb, #60a5fa, #1d4ed8, #2563eb);
-        }
-        .fade-in { animation: fadeIn 0.5s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
-        .tag {
-          font-size: 10px;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          font-weight: 600;
-        }
-        .glow {
-          box-shadow: 0 0 40px rgba(37, 99, 235, 0.15);
-        }
-      `}</style>
 
-      <div className="sobre-root">
+      <div className="cd-root">
         <Header />
 
         {/* Hero banner — mesmo padrão do perfil */}
-        <div className="relative w-full h-52 overflow-hidden">
-          
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 30%, #0a0d14)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #0a0d14 0%, transparent 40%, transparent 60%, #0a0d14 100%)" }} />
+        <div className="hero-banner">
         </div>
 
         <div className="max-w-4xl mx-auto px-4 -mt-28 pb-16 relative z-10 space-y-4 fade-in">

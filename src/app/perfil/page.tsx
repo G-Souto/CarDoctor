@@ -76,48 +76,13 @@ export default function UserProfile() {
 
   return (
     <main className="min-h-screen bg-[#0a0d14] text-white font-sans">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
-        .perfil-root { font-family: 'Barlow', sans-serif; }
-        .heading-font { font-family: 'Barlow Condensed', sans-serif; }
-        .card-glass {
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.08);
-          backdrop-filter: blur(12px);
-        }
-        .accent-line {
-          background: linear-gradient(90deg, #2563eb, #60a5fa, transparent);
-        }
-        .avatar-ring {
-          background: conic-gradient(from 0deg, #2563eb, #60a5fa, #1d4ed8, #2563eb);
-        }
-        .skeleton {
-          background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
-          background-size: 200% 100%;
-          animation: shimmer 1.5s infinite;
-        }
-        @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
-        .fade-in { animation: fadeIn 0.5s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
-        .tag {
-          font-size: 10px;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          font-weight: 600;
-        }
-      `}</style>
 
-      <div className="perfil-root">
+      <div className="cd-root">
         <Header />
 
         {/* Hero banner */}
-        <div className="relative w-full h-52 overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{ backgroundImage: "url('/estrada.png')", backgroundSize: "cover", backgroundPosition: "center" }}
-          />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 30%, #0a0d14)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #0a0d14 0%, transparent 40%, transparent 60%, #0a0d14 100%)" }} />
+        <div className="hero-banner">
+          <div className="hero-img opacity-30 bg-[url('/estrada.png')]" />
         </div>
 
         <div className="max-w-4xl mx-auto px-4 -mt-28 pb-16 relative z-10">
