@@ -48,7 +48,7 @@ export default function Login() {
   }
 
   return (
-    <main className="flex flex-col lg:flex-row w-full min-h-screen">
+    <main className="flex flex-col lg:flex-row w-full min-h-screen bg-fundo text-texto">
       {/* Imagem de fundo */}
       <div className="hidden lg:block lg:w-2/3 bg-[url('/wallpaper_carro_paisagem.jpg')] bg-cover bg-left" />
 
