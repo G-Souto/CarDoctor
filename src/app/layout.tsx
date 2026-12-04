@@ -27,9 +27,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-br" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html
+      lang="pt-br"
+      data-theme="dark"
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+      suppressHydrationWarning
+    >
       <head>
       <link rel="icon" href="/roda.png" type="image/x-icon" />
+      {/* Aplica o tema salvo antes da página aparecer, para não piscar */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try{var t=localStorage.getItem("cd-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`,
+        }}
+      />
       </head>
       <body> 
         {children}

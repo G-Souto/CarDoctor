@@ -75,7 +75,7 @@ export default function UserProfile() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0d14] text-white font-sans">
+    <main className="min-h-screen bg-fundo text-texto font-sans">
 
       <div className="cd-root">
         <Header />
@@ -98,7 +98,7 @@ export default function UserProfile() {
                 {/* Avatar */}
                 <div className="relative flex-shrink-0">
                   <div className="avatar-ring p-[2px] rounded-full">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[#0f1522] flex items-center justify-center">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-superficie flex items-center justify-center">
                       {fotoPerfil ? (
                         <img src={fotoPerfil} alt="Foto" className="w-full h-full object-cover" />
                       ) : (
@@ -111,7 +111,7 @@ export default function UserProfile() {
                   <button
                     onClick={() => fileInputRef.current?.click()}
                     title="Alterar foto"
-                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center border-2 border-[#0a0d14] transition-colors duration-200 shadow-lg"
+                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center border-2 border-fundo transition-colors duration-200 shadow-lg"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
@@ -129,23 +129,23 @@ export default function UserProfile() {
                     </div>
                   ) : usuario ? (
                     <>
-                      <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide text-white leading-none">
+                      <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide text-texto leading-none">
                         {usuario.NM_USUARIO}
                       </h1>
                       {login && (
-                        <p className="text-blue-400 text-sm mt-1 font-medium">@{login.DS_USUARIO}</p>
+                        <p className="text-blue-600 dark:text-blue-400 text-sm mt-1 font-medium">@{login.DS_USUARIO}</p>
                       )}
                     </>
                   ) : (
-                    <p className="text-white/40 italic">Usuário não encontrado</p>
+                    <p className="text-texto/40 italic">Usuário não encontrado</p>
                   )}
 
                   <div className="mt-3 flex flex-wrap justify-center sm:justify-start gap-2">
-                    <span className="tag px-3 py-1 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                    <span className="tag px-3 py-1 rounded-full bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-500/30">
                       ✦ Membro CarDoctor
                     </span>
                     {usuario && (
-                      <span className="tag px-3 py-1 rounded-full bg-white/5 text-white/40 border border-white/10">
+                      <span className="tag px-3 py-1 rounded-full bg-texto/5 text-texto/40 border border-texto/10">
                         ID #{userId}
                       </span>
                     )}
@@ -154,13 +154,13 @@ export default function UserProfile() {
               </div>
             </div>
 
-            <div className="h-px bg-white/5 mx-6 sm:mx-8" />
+            <div className="h-px bg-texto/5 mx-6 sm:mx-8" />
 
             {/* Seções de dados */}
             <div className="p-6 sm:p-8 space-y-4">
 
               {erro && (
-                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-400 text-sm flex items-start gap-2">
+                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-600 dark:text-red-400 text-sm flex items-start gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
                   </svg>
@@ -171,7 +171,7 @@ export default function UserProfile() {
               {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[...Array(2)].map((_, i) => (
-                    <div key={i} className="rounded-xl border border-white/6 p-5 space-y-3">
+                    <div key={i} className="rounded-xl border border-texto/6 p-5 space-y-3">
                       <div className="skeleton h-3 w-20 rounded" />
                       <div className="skeleton h-4 w-full rounded" />
                       <div className="skeleton h-4 w-3/4 rounded" />
@@ -183,8 +183,8 @@ export default function UserProfile() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                   {/* Dados Pessoais */}
-                  <div className="rounded-xl border border-white/8 bg-white/[0.02] p-5">
-                    <p className="tag text-blue-400 mb-4 flex items-center gap-2">
+                  <div className="rounded-xl border border-texto/8 bg-texto/[0.02] p-5">
+                    <p className="tag text-blue-600 dark:text-blue-400 mb-4 flex items-center gap-2">
                       <span className="w-4 h-4 rounded bg-blue-600/30 flex items-center justify-center text-[9px]">▶</span>
                       Dados Pessoais
                     </p>
@@ -197,8 +197,8 @@ export default function UserProfile() {
                   </div>
 
                   {/* Dados de acesso */}
-                  <div className="rounded-xl border border-white/8 bg-white/[0.02] p-5">
-                    <p className="tag text-emerald-400 mb-4 flex items-center gap-2">
+                  <div className="rounded-xl border border-texto/8 bg-texto/[0.02] p-5">
+                    <p className="tag text-emerald-600 dark:text-emerald-400 mb-4 flex items-center gap-2">
                       <span className="w-4 h-4 rounded bg-emerald-600/30 flex items-center justify-center text-[9px]">▶</span>
                       Dados de Acesso
                     </p>
@@ -207,18 +207,18 @@ export default function UserProfile() {
                         <Campo label="Nome de usuário" valor={login.DS_USUARIO} />
                         <Campo label="ID do usuário" valor={String(login.ID_USUARIO)} />
                         <div>
-                          <span className="block text-[10px] font-semibold tracking-widest uppercase text-white/30 mb-0.5">Senha</span>
-                          <span className="text-sm text-white/80 font-medium tracking-widest">••••••••</span>
+                          <span className="block text-[10px] font-semibold tracking-widest uppercase text-texto/30 mb-0.5">Senha</span>
+                          <span className="text-sm text-texto/80 font-medium tracking-widest">••••••••</span>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-white/25 text-sm italic">Login não encontrado</p>
+                      <p className="text-texto/25 text-sm italic">Login não encontrado</p>
                     )}
                   </div>
 
                   {/* Endereço e telefone — cadastrados via form de cadastro */}
-                  <div className="rounded-xl border border-white/8 bg-white/[0.02] p-5 md:col-span-2">
-                    <p className="tag text-orange-400 mb-4 flex items-center gap-2">
+                  <div className="rounded-xl border border-texto/8 bg-texto/[0.02] p-5 md:col-span-2">
+                    <p className="tag text-orange-600 dark:text-orange-400 mb-4 flex items-center gap-2">
                       <span className="w-4 h-4 rounded bg-orange-600/30 flex items-center justify-center text-[9px]">▶</span>
                       Endereço & Contato
                     </p>
@@ -242,13 +242,13 @@ export default function UserProfile() {
                 </div>
               ) : !erro && (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white/20" viewBox="0 0 24 24" fill="currentColor">
+                  <div className="w-14 h-14 rounded-full bg-texto/5 flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-texto/20" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
                     </svg>
                   </div>
-                  <p className="text-white/30 font-medium">Dados não encontrados</p>
-                  <p className="text-white/15 text-sm mt-1">Faça login para ver seu perfil</p>
+                  <p className="text-texto/30 font-medium">Dados não encontrados</p>
+                  <p className="text-texto/15 text-sm mt-1">Faça login para ver seu perfil</p>
                 </div>
               )}
             </div>
@@ -262,8 +262,8 @@ export default function UserProfile() {
 function Campo({ label, valor }: { label: string; valor: string }) {
   return (
     <div>
-      <span className="block text-[10px] font-semibold tracking-widest uppercase text-white/30 mb-0.5">{label}</span>
-      <span className="text-sm text-white/80 font-medium">{valor || "—"}</span>
+      <span className="block text-[10px] font-semibold tracking-widest uppercase text-texto/30 mb-0.5">{label}</span>
+      <span className="text-sm text-texto/80 font-medium">{valor || "—"}</span>
     </div>
   )
 }

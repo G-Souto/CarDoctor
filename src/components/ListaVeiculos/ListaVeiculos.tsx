@@ -48,7 +48,7 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0d14] text-white">
+    <main className="min-h-screen bg-fundo text-texto">
       <div className="cd-root">
         <Header />
 
@@ -64,23 +64,24 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
             <div className="p-6 sm:p-8">
               {/* Cabeçalho */}
               <div>
-                <Link href="/veiculos" className="tag text-white/40 hover:text-blue-400 transition-colors">
-                  ← Voltar para veículos
+                <Link href="/veiculos" className="btn-voltar">
+                  <span className="seta" aria-hidden="true">←</span>
+                  Voltar para veículos
                 </Link>
-                <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide leading-none mt-3 flex items-center gap-3">
+                <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide leading-none mt-5 flex items-center gap-3">
                   <span>{icone}</span> {titulo}
                 </h1>
                 {!carregando && !erro && (
-                  <p className="text-white/35 text-sm mt-2">
+                  <p className="text-texto/50 text-sm mt-2">
                     {veiculos.length} {veiculos.length === 1 ? "veículo encontrado" : "veículos encontrados"}
                   </p>
                 )}
               </div>
 
-              <div className="h-px bg-white/5 my-6" />
+              <div className="h-px bg-texto/5 my-6" />
 
               {erro && (
-                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-400 text-sm mb-4">
+                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-600 dark:text-red-400 text-sm mb-4">
                   {erro}
                 </div>
               )}
@@ -88,7 +89,7 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
               {carregando ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {[...Array(3)].map((_, i) => (
-                    <div key={i} className="rounded-xl border border-white/8 p-5 space-y-3">
+                    <div key={i} className="rounded-xl border border-texto/8 p-5 space-y-3">
                       <div className="skeleton h-5 w-2/3 rounded" />
                       <div className="skeleton h-3 w-1/3 rounded" />
                       <div className="skeleton h-4 w-full rounded" />
@@ -101,7 +102,7 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
                   {veiculos.map((v) => (
                     <div
                       key={v.ID_AUTOMOVEL}
-                      className="veiculo-card rounded-xl border border-white/8 bg-white/[0.02] p-5 flex flex-col justify-between"
+                      className="veiculo-card rounded-xl border border-texto/8 bg-texto/[0.02] p-5 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
@@ -112,8 +113,8 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
                             <span
                               className={`tag px-2.5 py-1 rounded-full border flex-shrink-0 ${
                                 v.DS_HISTORICO_AUTOMOVEL === "NOVO"
-                                  ? "bg-emerald-600/15 text-emerald-400 border-emerald-500/30"
-                                  : "bg-white/5 text-white/40 border-white/10"
+                                  ? "bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                                  : "bg-texto/5 text-texto/40 border-texto/10"
                               }`}
                             >
                               {v.DS_HISTORICO_AUTOMOVEL}
@@ -137,7 +138,7 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
                         )}
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-white/5 flex justify-end">
+                      <div className="mt-5 pt-4 border-t border-texto/5 flex justify-end">
                         <button onClick={() => handleDelete(v.ID_AUTOMOVEL)} className="delete-btn">
                           Excluir
                         </button>
@@ -148,13 +149,17 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
               ) : (
                 !erro && (
                   <div className="flex flex-col items-center justify-center py-14 text-center">
-                    <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 text-3xl">
+                    <div className="w-16 h-16 rounded-full bg-texto/5 flex items-center justify-center mb-4 text-3xl">
                       {icone}
                     </div>
-                    <p className="text-white/50 font-medium">{mensagemVazia}</p>
-                    <p className="text-white/25 text-sm mt-1">
+                    <p className="text-texto/50 font-medium">{mensagemVazia}</p>
+                    <p className="text-texto/45 text-sm mt-1 mb-6">
                       Para cadastrar, volte para a página de veículos.
                     </p>
+                    <Link href="/veiculos" className="btn-voltar">
+                      <span className="seta" aria-hidden="true">←</span>
+                      Voltar para veículos
+                    </Link>
                   </div>
                 )
               )}
@@ -169,8 +174,8 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
 function Campo({ label, valor }: { label: string; valor: string }) {
   return (
     <div>
-      <span className="block text-[10px] font-semibold tracking-widest uppercase text-white/30 mb-0.5">{label}</span>
-      <span className="text-sm text-white/80 font-medium">{valor || "—"}</span>
+      <span className="block text-[10px] font-semibold tracking-widest uppercase text-texto/30 mb-0.5">{label}</span>
+      <span className="text-sm text-texto/80 font-medium">{valor || "—"}</span>
     </div>
   )
 }
