@@ -152,16 +152,16 @@ export default function Cadastro() {
     <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm
       ${step === n ? "bg-blue-600 border-4 border-blue-900 text-white"
         : step > n ? "bg-blue-500 text-white"
-        : "bg-gray-300 text-gray-500"}`}>
+        : "bg-texto/15 text-texto/50"}`}>
       {step > n ? "✓" : n}
     </div>
   )
 
   return (
-    <main className="flex flex-col lg:flex-row w-full min-h-screen">
+    <main className="flex flex-col lg:flex-row w-full min-h-screen bg-fundo text-texto">
       <div className="hidden lg:block lg:w-2/3 bg-[url('/wallpaper_carro_paisagem.jpg')] bg-cover bg-left" />
 
-      <div className="lg:w-1/3 w-full flex flex-col p-8 bg-white min-h-screen">
+      <div className="lg:w-1/3 w-full flex flex-col p-8 bg-fundo min-h-screen">
         <div className="flex justify-center mb-8">
           <h1 className="text-4xl lg:text-5xl font-bold text-blue-600">CarDoctor</h1>
         </div>
@@ -176,7 +176,7 @@ export default function Cadastro() {
           {/* ETAPA 1 — Dados pessoais */}
           {step === 1 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-700">Dados pessoais</h2>
+              <h2 className="text-lg font-semibold text-texto/70">Dados pessoais</h2>
               <Input label="Nome Completo" name="NM_USUARIO" type="text"
                 value={dadosPessoais.NM_USUARIO} onChange={handleChange}
                 placeholder="Seu nome completo" />
@@ -195,11 +195,11 @@ export default function Cadastro() {
           {/* ETAPA 2 — Endereço */}
           {step === 2 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-700">Endereço</h2>
+              <h2 className="text-lg font-semibold text-texto/70">Endereço</h2>
               <div>
-                <label className="block font-bold text-left text-lg mb-2 w-full">Estado</label>
+                <label className="block font-bold text-left text-lg mb-2 w-full text-texto">Estado</label>
                 <select name="NM_ESTADO" value={dadosEndereco.NM_ESTADO} onChange={handleChange}
-                  className="p-3 mb-2 rounded-lg border border-gray-300 w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  className="p-3 mb-2 rounded-lg bg-texto/[0.04] text-texto placeholder:text-texto/40 border border-texto/15 w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
                   <option value="">Selecione o Estado</option>
                   {["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"].map(uf => (
                     <option key={uf} value={uf}>{uf}</option>
@@ -224,7 +224,7 @@ export default function Cadastro() {
           {/* ETAPA 3 — Telefone */}
           {step === 3 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-700">Telefone</h2>
+              <h2 className="text-lg font-semibold text-texto/70">Telefone</h2>
               <Input label="DDI" name="NR_DDI" type="text"
                 value={dadosTelefone.NR_DDI} onChange={handleChange}
                 placeholder="55" />
@@ -240,7 +240,7 @@ export default function Cadastro() {
           {/* ETAPA 4 — Login */}
           {step === 4 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-700">Criar login</h2>
+              <h2 className="text-lg font-semibold text-texto/70">Criar login</h2>
               <Input label="Nome de usuário" name="DS_USUARIO" type="text"
                 value={dadosLogin.DS_USUARIO} onChange={handleChange}
                 placeholder="Escolha um nome de usuário" />
@@ -255,7 +255,7 @@ export default function Cadastro() {
 
           {/* Erro */}
           {erro && (
-            <p className="text-red-500 text-sm text-center bg-red-50 border border-red-200 rounded-lg py-2 px-3">{erro}</p>
+            <p className="text-red-600 dark:text-red-400 text-sm text-center bg-red-500/10 border border-red-500/30 rounded-lg py-2 px-3">{erro}</p>
           )}
 
           {/* Botões */}

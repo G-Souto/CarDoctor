@@ -18,13 +18,13 @@ export default function Input({
   return (
     <div>
       <label
-        className="lblCad block font-bold text-left text-lg mb-2 w-full md:text-md"
+        className="lblCad block font-bold text-left text-lg mb-2 w-full md:text-md text-texto"
         htmlFor={name}
       >
         {label}
       </label>
       <input
-        className="p-3 mb-6 rounded-lg border border-gray-300 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="p-3 mb-6 rounded-lg bg-texto/[0.04] text-texto placeholder:text-texto/40 border border-texto/15 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
         type={type}
         name={name}
         required
