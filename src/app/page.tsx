@@ -5,21 +5,7 @@ import Link from "next/link"
 import Header from "@/components/Header/Header"
 import "@/styles/home.css"
 
-declare global {
-  interface Window {
-    watsonAssistantChatOptions: {
-      integrationID: string
-      region: string
-      serviceInstanceID: string
-      onLoad: (instance: WatsonAssistantInstance) => Promise<void>
-      clientVersion?: string
-    }
-  }
-}
 
-interface WatsonAssistantInstance {
-  render: () => Promise<void>
-}
 
 const recursos = [
   {
@@ -43,32 +29,7 @@ const recursos = [
 ]
 
 export default function Home() {
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      if (window.watsonAssistantChatOptions) return
-
-      window.watsonAssistantChatOptions = {
-        integrationID: "d410df2d-ab85-40d5-98e5-2e4a60274a5d",
-        region: "us-south",
-        serviceInstanceID: "198a297c-9be0-4faa-a3c1-a4a3ccd3f138",
-        onLoad: async (instance: WatsonAssistantInstance) => {
-          await instance.render()
-        },
-      }
-
-      const script = document.createElement("script")
-      script.src =
-        "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
-        (window.watsonAssistantChatOptions.clientVersion || "latest") +
-        "/WatsonAssistantChatEntry.js"
-
-      document.head.appendChild(script)
-
-      return () => {
-        document.head.removeChild(script)
-      }
-    }
-  }, [])
+  
 
   return (
     <main className="min-h-screen bg-fundo text-texto">
