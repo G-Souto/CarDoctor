@@ -1,79 +1,85 @@
-"use client"
 import Header from "@/components/Header/Header"
-import React from "react"
-import Link from "next/link"
 import Image from "next/image"
+import "@/styles/feedbacks.css"
+
+const categorias = [
+  {
+    titulo: "Serviço de Manutenção",
+    texto:
+      "Conte-nos e avalie algum serviço de manutenção feito no seu veículo. Essas informações enriquecerão nosso serviço de autodiagnóstico.",
+    imagem: "bg-[url('/manutencao.png')]",
+    cor: "text-blue-400",
+  },
+  {
+    titulo: "Auto Diagnóstico",
+    texto: "Conte-nos e avalie nosso serviço de autodiagnóstico.",
+    imagem: "bg-[url('/auto-diagnostico.png')]",
+    cor: "text-emerald-400",
+  },
+  {
+    titulo: "Oficinas",
+    texto:
+      "Conte-nos sobre as oficinas que você já visitou e avalie sua experiência. Isso nos ajuda a recomendar as melhores opções para você.",
+    imagem: "bg-[url('/oficina.png')]",
+    cor: "text-orange-400",
+  },
+]
 
 export default function Feedbacks() {
   return (
-    <>
-      <main className="flex h-screen w-full bg-gradient-to-b flex-col">
+    <main className="min-h-screen bg-[#0a0d14] text-white">
+      <div className="cd-root">
         <Header />
-        <div className="mt-10 mx-10 flex justify-center">
-          <div className="bg-azul-escuro bg-opacity-30 text-blue-900 rounded-3xl flex flex-col lg:flex-row justify-around p-7 w-full items-center">
-            <Image
-              src="/aviso.png"
-              alt="Icone de aviso"
-              width={50}
-              height={50}
-            />
-            <p className="ml-8 md:ml-0 xs:ml-0 text-justify 2xl:text-2xl/10">
-              Os dados coletados a partir desta pesquisa de satisfação serão
-              utilizados exclusivamente para aprimorar os serviços oferecidos
-              pela Cardoctor. Sua opinião é essencial para nós!
-            </p>
-          </div>
+
+        {/* Hero banner */}
+        <div className="hero-banner">
+          <div className="hero-img opacity-20 bg-[url('/estrada.png')]" />
         </div>
 
-        <div className="grid grid-cols-1 h-[70vh] gap-5 mx-5 md:grid-cols-2  lg:grid-cols-3 my-10 ">
-          {/* Card 1 */}
-          <div className="relative bg-cover m-5 rounded-2xl overflow-hidden hover:border-8 border-blue-800 opacity-80 hover:opacity-100 hover:m-0 transition-all w-1/1 group">
-            <div className="w-full h-full bg-[url('/manutencao.png')] bg-cover bg-center"></div>
-            <Link href="/motos">
-              <span className="absolute inset-0"></span>
-            </Link>
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-blue-900 bg-opacity-80 text-white transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-in-out">
-              <h2 className="font-bold text-lg">Serviço de Manutenção</h2>
-              <p className="text-sm">
-                Conte-nos e avalie algum serviço de manutenção feito no seu
-                veiculo, essas informações enriquecerão nosso serviço de auto
-                diagnostico.
-              </p>
-            </div>
-          </div>
+        <div className="max-w-6xl mx-auto px-4 -mt-28 pb-16 relative z-10 space-y-4">
+          <div className="card-glass glow rounded-2xl overflow-hidden fade-in">
+            <div className="h-1 accent-line w-full" />
 
-          {/* Card 2 */}
-          <div className="relative bg-cover m-5 rounded-2xl overflow-hidden hover:border-8 border-blue-800 opacity-80 hover:opacity-100 hover:m-0 transition-all w-1/1 group">
-            <div className="absolute inset-0 bg-[url('/auto-diagnostico.png')] bg-cover bg-[center_bottom]"></div>
-            <Link href="/carros">
-              <span className="absolute inset-0"></span>
-            </Link>
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-blue-900 bg-opacity-80 text-white transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-in-out">
-              <h2 className="font-bold text-lg">Auto Diagnóstico</h2>
-              <p className="text-sm">
-                Conte-nos e avalie nosso serviço de auto diagnostico.
+            <div className="p-6 sm:p-8">
+              <p className="tag text-blue-400 flex items-center gap-2 mb-3">
+                <span className="w-4 h-4 rounded bg-blue-600/30 flex items-center justify-center text-[9px]">▶</span>
+                Pesquisa de satisfação
               </p>
-            </div>
-          </div>
+              <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide leading-none">
+                Feedbacks
+              </h1>
+              <p className="text-white/35 text-sm mt-2">Escolha sobre o que você quer nos contar.</p>
 
-          {/* Card 3 */}
-          <div className="relative bg-cover m-5 rounded-2xl overflow-hidden hover:border-8 border-blue-800 opacity-80 hover:opacity-100 hover:m-0 transition-all w-1/1 group">
-            <div className="absolute inset-0 bg-[url('/oficina.png')] bg-cover bg-[70%_30%]"></div>
-            <Link href="/caminhoes">
-              <span className="absolute inset-0"></span>
-            </Link>
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-blue-900 bg-opacity-80 text-white transform translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-in-out">
-              <h2 className="font-bold text-lg">Oficinas</h2>
-              <p className="text-sm">
-                Conte-nos sobre as oficinas que você já visitou e avalie sua
-                experiência. Essas informações nos ajudarão a enriquecer nosso
-                serviço de autodiagnóstico e a recomendar as melhores opções de
-                oficinas personalizadas para você.
-              </p>
+              {/* Aviso */}
+              <div className="aviso-box rounded-xl px-4 py-4 mt-6 flex flex-col sm:flex-row items-center gap-4">
+                <Image src="/aviso.png" alt="Ícone de aviso" width={40} height={40} />
+                <p className="text-white/65 text-sm leading-relaxed text-center sm:text-left">
+                  Os dados coletados a partir desta pesquisa de satisfação serão utilizados
+                  exclusivamente para aprimorar os serviços oferecidos pela CarDoctor. Sua
+                  opinião é essencial para nós!
+                </p>
+              </div>
+
+              <div className="h-px bg-white/5 my-6" />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {categorias.map((c) => (
+                  <div key={c.titulo} className="feedback-card card-glass">
+                    <div className={`feedback-img ${c.imagem}`} />
+                    <div className="p-5 flex flex-col flex-1">
+                      <h2 className={`heading-font text-2xl font-bold tracking-wide ${c.cor}`}>{c.titulo}</h2>
+                      <p className="text-white/50 text-sm mt-2 leading-relaxed flex-1">{c.texto}</p>
+                      <span className="tag mt-4 self-start px-3 py-1 rounded-full bg-white/5 text-white/40 border border-white/10">
+                        Em breve
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </main>
-    </>
+      </div>
+    </main>
   )
 }

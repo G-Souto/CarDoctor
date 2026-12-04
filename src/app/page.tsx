@@ -1,7 +1,9 @@
 "use client"
 import { useEffect } from "react"
+import Link from "next/link"
 
 import Header from "@/components/Header/Header"
+import "@/styles/home.css"
 
 declare global {
   interface Window {
@@ -18,6 +20,27 @@ declare global {
 interface WatsonAssistantInstance {
   render: () => Promise<void>
 }
+
+const recursos = [
+  {
+    icone: "🩺",
+    cor: "bg-blue-600/20 text-blue-400",
+    titulo: "Autodiagnóstico",
+    texto: "Converse com o nosso assistente e descubra o que pode estar acontecendo com o seu veículo.",
+  },
+  {
+    icone: "🚗",
+    cor: "bg-emerald-600/20 text-emerald-400",
+    titulo: "Seus veículos",
+    texto: "Cadastre carros, motos e caminhões e acompanhe tudo em um só lugar.",
+  },
+  {
+    icone: "💬",
+    cor: "bg-orange-600/20 text-orange-400",
+    titulo: "Feedbacks",
+    texto: "Avalie oficinas e serviços de manutenção para melhorar as recomendações.",
+  },
+]
 
 export default function Home() {
   useEffect(() => {
@@ -48,28 +71,83 @@ export default function Home() {
   }, [])
 
   return (
-    <>
-      <div className="flex flex-col min-h-screen bg-white">
+    <main className="min-h-screen bg-[#0a0d14] text-white">
+      <div className="cd-root">
         <Header />
-        <section className="flex flex-col md:flex-row w-full justify-between items-center px-5 md:px-10">
-          <div className="max-w-lg text-center md:text-left mb-10 md:mb-0">
-            <h1 className="text-4xl md:text-5xl font-bold text-blue-600">
-              Car Doctor
-            </h1>
-            <p className="text-lg md:text-xl text-gray-700 mt-4">
-              Saiba tudo sobre a saúde do seu carro com o CarDoctor.
-            </p>
+
+        {/* Hero */}
+        <section className="home-hero">
+          <div className="max-w-6xl mx-auto px-4 py-14 md:py-20 flex flex-col-reverse md:flex-row items-center gap-10 relative z-10">
+            <div className="flex-1 text-center md:text-left fade-in">
+              <p className="tag text-blue-400 flex items-center justify-center md:justify-start gap-2 mb-4">
+                <span className="w-4 h-4 rounded bg-blue-600/30 flex items-center justify-center text-[9px]">▶</span>
+                Saúde do seu veículo
+              </p>
+              <h1 className="heading-font home-title-gradient text-5xl md:text-7xl font-bold tracking-wide leading-none">
+                Car Doctor
+              </h1>
+              <p className="text-white/60 text-lg mt-5 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                Saiba tudo sobre a saúde do seu carro com o CarDoctor. Faça um
+                autodiagnóstico sem sair de casa, de qualquer lugar do Brasil.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3 justify-center md:justify-start">
+                <Link href="/veiculos" className="btn-primary">
+                  Meus veículos →
+                </Link>
+                <Link href="/veiculos/cadastroVeiculo" className="btn-ghost">
+                  + Cadastrar veículo
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-2 justify-center md:justify-start">
+                <span className="tag px-3 py-1.5 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                  ✦ Autodiagnóstico
+                </span>
+                <span className="tag px-3 py-1.5 rounded-full bg-white/5 text-white/40 border border-white/10">
+                  100% Digital
+                </span>
+                <span className="tag px-3 py-1.5 rounded-full bg-white/5 text-white/40 border border-white/10">
+                  Todo o Brasil
+                </span>
+              </div>
+            </div>
+
+            <div className="flex-1 flex justify-center md:justify-end">
+              <img
+                className="home-car w-4/5 md:w-full max-w-xl"
+                src="/carro_azul.png"
+                alt="Carro azul"
+              />
+            </div>
           </div>
-          <div className="flex justify-center md:justify-end w-full md:w-1/2">
-            <img
-              className="w-4/5 md:w-1/2 lg:w-[50vw]"
-              src="carro_azul.png"
-              alt="Carro Azul"
-            />
+        </section>
+
+        {/* Recursos */}
+        <section className="max-w-6xl mx-auto px-4 pb-16">
+          <div className="card-glass glow rounded-2xl overflow-hidden fade-in">
+            <div className="h-1 accent-line w-full" />
+            <div className="p-6 sm:p-8">
+              <p className="tag text-emerald-400 flex items-center gap-2 mb-6">
+                <span className="w-4 h-4 rounded bg-emerald-600/30 flex items-center justify-center text-[9px]">▶</span>
+                O que você encontra aqui
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {recursos.map((r) => (
+                  <div
+                    key={r.titulo}
+                    className="feature-card rounded-xl border border-white/8 bg-white/[0.02] p-5"
+                  >
+                    <div className={`feature-icon ${r.cor} mb-4`}>{r.icone}</div>
+                    <h2 className="heading-font text-xl font-bold tracking-wide">{r.titulo}</h2>
+                    <p className="text-white/50 text-sm mt-1 leading-relaxed">{r.texto}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </div>
-    </>
+    </main>
   )
-
 }
