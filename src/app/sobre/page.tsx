@@ -8,7 +8,7 @@ const membros = [
 
 export default function Sobre() {
   return (
-    <main className="min-h-screen bg-[#0a0d14] text-white font-sans">
+    <main className="min-h-screen bg-fundo text-texto font-sans">
 
       <div className="cd-root">
         <Header />
@@ -24,16 +24,16 @@ export default function Sobre() {
             <div className="h-1 accent-line w-full" />
             <div className="p-6 sm:p-8">
 
-              <p className="tag text-blue-400 flex items-center gap-2 mb-4">
+              <p className="tag text-blue-600 dark:text-blue-400 flex items-center gap-2 mb-4">
                 <span className="w-4 h-4 rounded bg-blue-600/30 flex items-center justify-center text-[9px]">▶</span>
                 Sobre o projeto
               </p>
 
-              <h1 className="heading-font text-4xl sm:text-5xl font-bold tracking-wide text-white leading-none mb-4">
+              <h1 className="heading-font text-4xl sm:text-5xl font-bold tracking-wide text-texto leading-none mb-4">
                 CarDoctor
               </h1>
 
-              <p className="text-white/60 text-base leading-relaxed max-w-2xl">
+              <p className="text-texto/60 text-base leading-relaxed max-w-2xl">
                 CarDoctor é uma plataforma digital que oferece a opção de realizar
                 um autodiagnóstico do seu veículo sem a necessidade de ir até uma
                 oficina mecânica, visando a praticidade e podendo ser acessado de
@@ -42,13 +42,13 @@ export default function Sobre() {
 
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <span className="tag px-3 py-1.5 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                <span className="tag px-3 py-1.5 rounded-full bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-500/30">
                   ✦ Autodiagnóstico
                 </span>
-                <span className="tag px-3 py-1.5 rounded-full bg-white/5 text-white/40 border border-white/10">
+                <span className="tag px-3 py-1.5 rounded-full bg-texto/5 text-texto/40 border border-texto/10">
                   100% Digital
                 </span>
-                <span className="tag px-3 py-1.5 rounded-full bg-white/5 text-white/40 border border-white/10">
+                <span className="tag px-3 py-1.5 rounded-full bg-texto/5 text-texto/40 border border-texto/10">
                   Todo o Brasil
                 </span>
               </div>
@@ -60,7 +60,7 @@ export default function Sobre() {
             <div className="h-1 accent-line w-full" />
             <div className="p-6 sm:p-8">
 
-              <p className="tag text-emerald-400 flex items-center gap-2 mb-6">
+              <p className="tag text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-6">
                 <span className="w-4 h-4 rounded bg-emerald-600/30 flex items-center justify-center text-[9px]">▶</span>
                 Equipe
               </p>
@@ -69,10 +69,10 @@ export default function Sobre() {
                 {membros.map((m) => (
                   <div
                     key={m.rm}
-                    className="flex flex-col items-center gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-5"
+                    className="flex flex-col items-center gap-3 rounded-xl border border-texto/8 bg-texto/[0.02] p-5"
                   >
                     <div className="member-ring p-[2px] rounded-full">
-                      <div className="w-16 h-16 rounded-full overflow-hidden bg-[#0f1522]">
+                      <div className="w-16 h-16 rounded-full overflow-hidden bg-superficie">
                         <img
                           src={m.foto}
                           alt={`Foto de ${m.nome}`}
@@ -82,10 +82,10 @@ export default function Sobre() {
                     </div>
 
                     <div className="text-center">
-                      <p className="text-white font-semibold text-sm">{m.nome}</p>
+                      <p className="text-texto font-semibold text-sm">{m.nome}</p>
                       <div className="flex items-center justify-center gap-1.5 mt-1">
                         <img src="git_icon.png" alt="GitHub" className="w-4 h-4 opacity-50" />
-                        <span className="tag text-white/35">{m.rm}</span>
+                        <span className="tag text-texto/35">{m.rm}</span>
                       </div>
                     </div>
                   </div>

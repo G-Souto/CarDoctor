@@ -2,6 +2,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import ThemeToggle from "@/components/ThemeToggle/ThemeToggle"
 
 export default function Header() {
   const router = useRouter()
@@ -50,34 +51,37 @@ export default function Header() {
         </Link>
       </nav>
 
-      {isLoggedIn ? (
-        <div className="flex items-center gap-3">
-          {/* Nome do usuário + link pro perfil */}
-          <Link
-            href="/perfil"
-            className="flex items-center gap-2 bg-white text-blue-500 px-3 py-1.5 rounded-lg hover:bg-blue-100 transition text-sm font-medium"
-          >
-            <span className="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-bold">
-              {nomeUsuario.charAt(0).toUpperCase()}
-            </span>
-            {nomeUsuario}
-          </Link>
-          {/* Botão de logout */}
+      <div className="flex items-center gap-3">
+        <ThemeToggle />
+        {isLoggedIn ? (
+          <div className="flex items-center gap-3">
+            {/* Nome do usuário + link pro perfil */}
+            <Link
+              href="/perfil"
+              className="flex items-center gap-2 bg-white text-blue-500 px-3 py-1.5 rounded-lg hover:bg-blue-100 transition text-sm font-medium"
+            >
+              <span className="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-bold">
+                {nomeUsuario.charAt(0).toUpperCase()}
+              </span>
+              {nomeUsuario}
+            </Link>
+            {/* Botão de logout */}
+            <button
+              onClick={handleLogout}
+              className="text-white border border-white px-3 py-1.5 rounded-lg hover:bg-blue-600 transition text-sm"
+            >
+              Sair
+            </button>
+          </div>
+        ) : (
           <button
-            onClick={handleLogout}
-            className="text-white border border-white px-3 py-1.5 rounded-lg hover:bg-blue-600 transition text-sm"
+            className="bg-white text-blue-500 px-3 py-1 md:px-4 md:py-2 rounded-lg hover:bg-blue-500 hover:text-white border border-transparent hover:border-white transition duration-500 text-sm md:text-base"
+            onClick={() => router.push("/login")}
           >
-            Sair
+            Fazer login
           </button>
-        </div>
-      ) : (
-        <button
-          className="bg-white text-blue-500 px-3 py-1 md:px-4 md:py-2 rounded-lg hover:bg-blue-500 hover:text-white border border-transparent hover:border-white transition duration-500 text-sm md:text-base"
-          onClick={() => router.push("/login")}
-        >
-          Fazer login
-        </button>
-      )}
+        )}
+      </div>
     </header>
   )
 }

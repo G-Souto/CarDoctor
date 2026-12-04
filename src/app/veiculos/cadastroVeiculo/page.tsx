@@ -2,6 +2,7 @@
 
 import Header from "@/components/Header/Header"
 import { AutomovelUsuario } from "@/types"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import "@/styles/cadastroVeiculo.css"
@@ -90,7 +91,7 @@ export default function CadastroVeiculo() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0d14] text-white font-sans">
+    <main className="min-h-screen bg-fundo text-texto font-sans">
 
       <div className="cd-root">
         <Header />
@@ -105,27 +106,31 @@ export default function CadastroVeiculo() {
             <div className="h-1 accent-line w-full" />
 
             <div className="p-6 sm:p-8">
-              <p className="tag text-blue-400 flex items-center gap-2 mb-3">
+              <Link href="/veiculos" className="btn-voltar mb-5">
+                <span className="seta" aria-hidden="true">←</span>
+                Voltar para veículos
+              </Link>
+              <p className="tag text-blue-600 dark:text-blue-400 flex items-center gap-2 mb-3">
                 <span className="w-4 h-4 rounded bg-blue-600/30 flex items-center justify-center text-[9px]">▶</span>
                 Novo veículo
               </p>
-              <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide text-white leading-none mb-1">
+              <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide text-texto leading-none mb-1">
                 Cadastro de Veículo
               </h1>
-              <p className="text-white/35 text-sm mb-6">Preencha os dados do seu veículo para continuar.</p>
+              <p className="text-texto/35 text-sm mb-6">Preencha os dados do seu veículo para continuar.</p>
 
-              <div className="h-px bg-white/5 mb-6" />
+              <div className="h-px bg-texto/5 mb-6" />
 
               {sucesso ? (
                 <div className="sucesso-anim flex flex-col items-center justify-center py-14 gap-4 text-center">
                   <div className="check-icon w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </div>
                   <div>
-                    <p className="heading-font text-2xl font-bold text-white">Veículo cadastrado!</p>
-                    <p className="text-white/40 text-sm mt-1">Redirecionando para seus veículos...</p>
+                    <p className="heading-font text-2xl font-bold text-texto">Veículo cadastrado!</p>
+                    <p className="text-texto/40 text-sm mt-1">Redirecionando para seus veículos...</p>
                   </div>
                 </div>
               ) : (
@@ -212,7 +217,7 @@ export default function CadastroVeiculo() {
 
                   {/* Erro */}
                   {erro && (
-                    <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-400 text-sm flex items-center gap-2">
+                    <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-600 dark:text-red-400 text-sm flex items-center gap-2">
                       <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
                       </svg>

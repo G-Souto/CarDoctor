@@ -17,7 +17,7 @@
 }
 
 .home-title-gradient {
-  background: linear-gradient(90deg, #ffffff, #60a5fa);
+  background: linear-gradient(90deg, rgb(var(--cd-fg)), var(--cd-accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -53,7 +53,7 @@ export default function Veiculos() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-[#0a0d14] text-white">
+    <main className="min-h-screen bg-fundo text-texto">
       <div className="cd-root">
         <Header />
 
@@ -69,21 +69,21 @@ export default function Veiculos() {
             <div className="p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <p className="tag text-blue-400 flex items-center gap-2 mb-3">
+                  <p className="tag text-blue-600 dark:text-blue-400 flex items-center gap-2 mb-3">
                     <span className="w-4 h-4 rounded bg-blue-600/30 flex items-center justify-center text-[9px]">▶</span>
                     Minha garagem
                   </p>
                   <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide leading-none">
                     Veículos
                   </h1>
-                  <p className="text-white/35 text-sm mt-2">Escolha uma categoria para ver os veículos cadastrados.</p>
+                  <p className="text-texto/35 text-sm mt-2">Escolha uma categoria para ver os veículos cadastrados.</p>
                 </div>
                 <Link href="/veiculos/cadastroVeiculo" className="btn-primary self-start sm:self-auto">
                   + Cadastrar veículo
                 </Link>
               </div>
 
-              <div className="h-px bg-white/5 my-6" />
+              <div className="h-px bg-texto/5 my-6" />
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {tipos.map((t) => (
@@ -91,7 +91,7 @@ export default function Veiculos() {
                     <div className={`tipo-card-img ${t.imagem}`} />
                     <div className="tipo-card-overlay" />
                     <div className="tipo-card-body">
-                      <span className="tag px-2.5 py-1 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                      <span className="tag px-2.5 py-1 rounded-full bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-500/30">
                         {contagem === null
                           ? "..."
                           : `${contagem[t.tipo] || 0} cadastrado${(contagem[t.tipo] || 0) === 1 ? "" : "s"}`}
@@ -99,8 +99,8 @@ export default function Veiculos() {
                       <h2 className="heading-font text-3xl font-bold tracking-wide mt-3 flex items-center gap-2">
                         <span>{t.icone}</span> {t.titulo}
                       </h2>
-                      <p className="text-white/55 text-sm mt-1">{t.descricao}</p>
-                      <p className="tipo-card-cta tag text-blue-400 mt-3">Ver {t.titulo.toLowerCase()} →</p>
+                      <p className="text-texto/55 text-sm mt-1">{t.descricao}</p>
+                      <p className="tipo-card-cta tag text-blue-600 dark:text-blue-400 mt-3">Ver {t.titulo.toLowerCase()} →</p>
                     </div>
                   </Link>
                 ))}
