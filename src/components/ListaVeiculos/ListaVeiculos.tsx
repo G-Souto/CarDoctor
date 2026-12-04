@@ -63,23 +63,18 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
 
             <div className="p-6 sm:p-8">
               {/* Cabeçalho */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <Link href="/veiculos" className="tag text-white/40 hover:text-blue-400 transition-colors">
-                    ← Voltar para veículos
-                  </Link>
-                  <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide leading-none mt-3 flex items-center gap-3">
-                    <span>{icone}</span> {titulo}
-                  </h1>
-                  {!carregando && !erro && (
-                    <p className="text-white/35 text-sm mt-2">
-                      {veiculos.length} {veiculos.length === 1 ? "veículo encontrado" : "veículos encontrados"}
-                    </p>
-                  )}
-                </div>
-                <Link href="/veiculos/cadastroVeiculo" className="btn-primary self-start sm:self-auto">
-                  + Novo veículo
+              <div>
+                <Link href="/veiculos" className="tag text-white/40 hover:text-blue-400 transition-colors">
+                  ← Voltar para veículos
                 </Link>
+                <h1 className="heading-font text-3xl sm:text-4xl font-bold tracking-wide leading-none mt-3 flex items-center gap-3">
+                  <span>{icone}</span> {titulo}
+                </h1>
+                {!carregando && !erro && (
+                  <p className="text-white/35 text-sm mt-2">
+                    {veiculos.length} {veiculos.length === 1 ? "veículo encontrado" : "veículos encontrados"}
+                  </p>
+                )}
               </div>
 
               <div className="h-px bg-white/5 my-6" />
@@ -157,10 +152,9 @@ export default function ListaVeiculos({ tipo, titulo, icone, imagem, mensagemVaz
                       {icone}
                     </div>
                     <p className="text-white/50 font-medium">{mensagemVazia}</p>
-                    <p className="text-white/25 text-sm mt-1 mb-6">Cadastre o seu primeiro para começar.</p>
-                    <Link href="/veiculos/cadastroVeiculo" className="btn-primary">
-                      Cadastrar veículo →
-                    </Link>
+                    <p className="text-white/25 text-sm mt-1">
+                      Para cadastrar, volte para a página de veículos.
+                    </p>
                   </div>
                 )
               )}
